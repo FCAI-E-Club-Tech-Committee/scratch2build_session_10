@@ -16,7 +16,13 @@ DROP TABLE IF EXISTS activities;
 --   category    TEXT NOT NULL
 --   max_seats   INTEGER DEFAULT 30
 --   event_date  TEXT NOT NULL
-
+CREATE TABLE activities (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL,
+    max_seats INTEGER DEFAULT 30,
+    event_date TEXT NOT NULL
+);
 
 -- TODO 2: Create the child table `registrations`
 -- Columns:
@@ -27,6 +33,14 @@ DROP TABLE IF EXISTS activities;
 --   status         TEXT DEFAULT 'confirmed'
 -- Constraint:
 --   FOREIGN KEY (activity_id) REFERENCES activities(id)
+CREATE TABLE registrations (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_name   TEXT NOT NULL,
+    student_email  TEXT UNIQUE NOT NULL,
+    activity_id    INTEGER NOT NULL,
+    status         TEXT DEFAULT 'confirmed',
+    FOREIGN KEY (activity_id) REFERENCES activities(id)
+);
 
 
 -- TODO 3: Insert seed data
@@ -36,7 +50,20 @@ DROP TABLE IF EXISTS activities;
 --      - Row 2: activity_id = 1, status = 'waitlist'
 --      - Row 3: activity_id = 2, leave status out (tests DEFAULT 'confirmed')
 --      - Row 4: activity_id = 3, leave status out (tests DEFAULT 'confirmed')
+INSERT INTO activities (title, category, max_seats, event_date) VALUES 
+('HTML & CSS', 'Tech', 25, '2026-12-7'), 
+('JavaScript', 'Tech', 40, '2026-12-11'),
+('Backend', 'Tech', 30, '2026-12-16');
+
+INSERT INTO registrations (student_name, student_email, activity_id, status) VALUES 
+('Ahmed Usama', 'a.usama@gamil.com', 1, 'confirmed'),
+('Mai Moustafa', 'mai_22@gmail.com', 1, 'waitlist'),
+('Omar Khaled', 'omarkhaled@gmail.com', 2),
+('Lily Farouk', 'lola517@gmail.com', 3);
+
 
 
 -- TODO 4: Verify with SELECT
 --   Select all rows from `activities`, then all rows from `registrations`
+SELECT * FROM activities;
+SELECT * FROM registrations;
