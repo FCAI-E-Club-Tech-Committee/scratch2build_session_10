@@ -17,6 +17,15 @@ DROP TABLE IF EXISTS activities;
 --   max_seats   INTEGER DEFAULT 30
 --   event_date  TEXT NOT NULL
 
+CREATE TABLE activities
+(
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    title       TEXT NOT NULL,
+    category    TEXT NOT NULL,
+    max_seats   INTEGER DEFAULT 30,
+    event_date  TEXT NOT NULL
+);
+
 
 -- TODO 2: Create the child table `registrations`
 -- Columns:
@@ -28,6 +37,15 @@ DROP TABLE IF EXISTS activities;
 -- Constraint:
 --   FOREIGN KEY (activity_id) REFERENCES activities(id)
 
+CREATE TABLE registrations
+(
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_name   TEXT NOT NULL,
+    student_email  TEXT UNIQUE NOT NULL,
+    activity_id    INTEGER NOT NULL,
+    status         TEXT DEFAULT 'confirmed',
+    FOREIGN KEY (activity_id) REFERENCES activities(id)
+);
 
 -- TODO 3: Insert seed data
 --   1. Insert 3 different activities (dates formatted as 'YYYY-MM-DD')
@@ -37,6 +55,14 @@ DROP TABLE IF EXISTS activities;
 --      - Row 3: activity_id = 2, leave status out (tests DEFAULT 'confirmed')
 --      - Row 4: activity_id = 3, leave status out (tests DEFAULT 'confirmed')
 
+INSERT INTO activities (title, category, event_date)
+VALUE ('SHADOWS', 'AI FOR B', '2008-01-19');
+
+INSERT INTO registrations (activity_id, status)
+VALUE (1, 'confirmed'), (1, 'waitlist'), (2), (3);
 
 -- TODO 4: Verify with SELECT
 --   Select all rows from `activities`, then all rows from `registrations`
+
+SELECT * FROM activities;
+SELECT * FROM registrations;
