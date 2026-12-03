@@ -38,16 +38,17 @@ Columns:
     --  Row 3: activity_id = 2, leave status out (tests DEFAULT 'confirmed')
     --  Row 4: activity_id = 3, leave status out (tests DEFAULT 'confirmed')
 
-    INSERT INTO activities ()(
+INSERT INTO activities (title, category, max_seats, event_date) VALUES
+    ('REST API Workshop',    'Workshop', 30, '2026-12-10'),
+    ('SQL Schema Sprint',    'Sprint',   25, '2026-12-17'),
+    ('Startup Pitch Clinic', 'Clinic',   20, '2026-12-24');
 
-    )
 
-    INSERT INTO activities (id)(
-        (1, 'confirmed'),
-        (2, 'waitlist'),
-        (3, DEFAULT 'confirmed'),
-        (4, DEFAULT 'confirmed')
-    );
+    INSERT INTO registrations (student_name, student_email, activity_id, status) VALUES
+        ('Alice Johnson', 'alice@example.com', 1, 'confirmed'),
+        ('Bob Smith', 'bob@example.com', 1, 'waitlist'),
+        ('Charlie Brown', 'charlie@example.com', 2, DEFAULT),
+        ('Diana Prince', 'diana@example.com', 3, DEFAULT);
 
 
 -- TODO 4: Verify with SELECT
